@@ -54,4 +54,4 @@ Data yang ditambah, diubah, atau dihapus hanya bersifat sementara dan
 kembali seperti semula ketika halaman di-refresh.
 
 LINK GITHUB
-(isi setelah diunggah)
+(https://github.com/AhmadMuhtafi/sistem_ekspedisi)
