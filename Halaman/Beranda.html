@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda sistem ekspedisi</title>
+
+    <link rel="stylesheet" href="../bootstrap-5.3.9-dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fb;
+            margin: 0;
+        }
+
+        .navbar {
+            background-color: #2870bd;
+        }
+
+        .navbar .navbar-brand,
+        .navbar .nav-link {
+            color: white;
+        }
+
+        .navbar .nav-link.active {
+        color: #E5A500;
+        font-weight: bold;
+        }
+    
+        .navbar .nav-link:hover {
+            color: #FFD700;
+        }
+
+        .navbar-nav {
+        margin-left: auto;
+        }
+
+        .navbar-brand {
+        display: flex;
+        align-items: center;
+        font-size: 25px;
+        font-weight: bold;
+        color: white;
+        }
+
+        .navbar-brand img {
+        width: 140px;
+        height: 65px;
+        object-fit: contain;
+        margin-right: 15px;
+        }
+
+        .navbar .dropdown-menu {
+            right: 0;
+            left: auto;
+            min-width: 200px;
+        }
+
+        .hero {
+            min-height: 430px;
+            background-color: #d2e3f7;
+            padding: 25px 20px 0px;
+            margin-bottom: 0;
+            }
+
+        .judul-hero {
+            font-size: 45px;
+            font-weight: bold;
+            color: #10243A;
+        }
+
+        .judul-hero span {
+            color: #efa900;
+        }
+
+        .deskripsi-hero {
+            font-size: 18px;
+            color: #526174;
+            margin-top: 20px;
+            margin-bottom: 25px;
+        }
+
+        .gambar-hero {
+        width: 100%;
+        height: auto;
+        mix-blend-mode: multiply;
+        }
+
+        .statistik-section {
+        background-color: #d2e3f7;
+        padding: 30px 20px 55px;
+        margin-top: 0;
+        display: flow-root;
+        }
+        
+        .garis-emas {
+        width: 500px;
+        height: 4px;
+        background-color: #E5A500;
+        border-radius: 10px;
+        margin: 15px auto 40px;
+        }
+
+        .statistik-card h5 {
+        color: #000000;
+        font-weight: bold;
+        text-align: center;
+        }
+
+        .statistik-card h2 {
+            text-align: center;
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .statistik-card:nth-child(1) h2 {
+            color: #2463A6;
+        }
+
+        .statistik-card:nth-child(2) h2 {
+            color: #D99A00;
+        }
+
+        .statistik-card:nth-child(3) h2 {
+            color: #198754;
+        }
+
+        .statistik-card p {
+            color: #777777;
+            text-align: center;
+        }
+
+        .garis-emas {
+            animation: garisMuncul 1s ease forwards;
+        }
+
+        .statistik-card {
+            opacity: 0;
+            animation: cardMuncul 0.8s ease forwards;
+        }
+
+        .statistik-card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .statistik-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .statistik-card:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes garisMuncul {
+            from {
+                opacity: 0;
+                width: 0;
+            }
+            to {
+                opacity: 1;
+                width: 120px;
+            }
+        }
+
+        @keyframes cardMuncul {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .layanan-section {
+            padding: 50px 20px 65px;
+            background-color: #d2e3f7;
+        }
+
+        .garis-layanan {
+        width: 70px;
+        height: 4px;
+        background-color: #E5A500;
+        border-radius: 10px;
+        margin: 15px auto 20px;
+        }
+
+        .layanan-section h2 {
+            text-align: center;
+            font-weight: bold;
+            color: #10243A;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .layanan-section .card {
+            width: 18rem;
+            min-height: 260px;
+            text-align: center;
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .layanan-section .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(16, 36, 58, 0.12);
+            border-top: 3px solid #E5A500;
+        }
+
+        .layanan-section .card img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            display: block;
+            margin: 10px auto 20px;
+        }
+
+        .layanan-section .card h5 {
+            color: #10243A;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .layanan-section .card p {
+            color: #777;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .judul-keunggulan {
+        text-align: center;
+        margin-bottom: 35px;
+        }
+
+        .judul-keunggulan h2 {
+            color: #10243A;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .judul-keunggulan p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .keunggulan-section {
+        padding: 50px 20px;
+        background-color: #d2e3f7;
+        }
+
+        .keunggulan-section h2 {
+            color: #10243A;
+            font-weight: bold;
+        }
+
+        .keunggulan-section .card {
+            height: 100%;
+            text-align: center;
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .keunggulan-section .card-img-top {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            margin: 15px auto 5px;
+        }
+        
+        .footer-merapi {
+            background-color: #2870bd;
+            color: white;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 25px 30px 15px;
+            border-radius: 0px;
+            box-sizing: border-box;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background-color: white;
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .footer-brand h4 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-deskripsi {
+            color: #D5DFEA;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-merapi hr {
+        border: 0;
+        border-top: 1px solid rgba(236, 181, 93, 0.889);
+        opacity: 1;
+        margin: 25px 0;
+        }
+
+        .footer-merapi .row {
+            max-width: 1200px;
+        }
+
+        .footer-merapi h5 {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer-merapi ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-merapi ul li {
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: #D5DFEA;
+        }
+
+        .footer-merapi a {
+            color: #D5DFEA;
+            text-decoration: none;
+        }
+
+        .footer-merapi a:hover {
+            color: #E5A500;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: #D5DFEA;
+            font-size: 14px;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar .navbar-collapse {
+                padding: 10px 0;
+            }
+
+            .navbar-nav {
+                margin-left: 0;
+            }
+
+            .navbar .dropdown-menu {
+                position: static;
+                width: 100%;
+            }
+
+            .hero .container-fluid {
+                padding: 2rem 1.25rem !important;
+            }
+
+            .judul-hero {
+                font-size: clamp(2rem, 6vw, 2.8rem);
+            }
+
+            .gambar-hero {
+                margin-top: 1.5rem;
+            }
+
+            .garis-emas {
+                max-width: 80%;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .navbar .container-fluid {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .navbar-brand img {
+                width: 90px;
+                height: 48px;
+                margin-right: 8px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 12px 0 24px;
+            }
+
+            .hero .container-fluid {
+                padding: 1.25rem 1rem !important;
+            }
+
+            .judul-hero {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+
+            .deskripsi-hero {
+                font-size: 16px;
+                margin-top: 14px;
+                margin-bottom: 20px;
+            }
+
+            .hero .btn {
+                width: 100%;
+                margin: 0 0 10px !important;
+            }
+
+            .gambar-hero {
+                width: 100%;
+                height: auto;
+            }
+
+            .statistik-section,
+            .layanan-section,
+            .keunggulan-section {
+                padding: 32px 14px;
+            }
+
+            .statistik-section .d-flex {
+                gap: 14px !important;
+            }
+
+            .statistik-card,
+            .layanan-section .card {
+                width: 100% !important;
+                max-width: 360px;
+            }
+
+            .garis-emas {
+                width: 120px;
+                max-width: 60%;
+                margin-bottom: 28px;
+            }
+
+            .layanan-section h2,
+            .judul-keunggulan h2 {
+                font-size: 26px;
+            }
+
+            .layanan-section > p,
+            .judul-keunggulan p {
+                font-size: 14px;
+            }
+
+            .footer-merapi {
+                padding: 22px 16px 14px;
+            }
+
+            .footer-brand img {
+                width: 54px;
+                height: 54px;
+            }
+
+            .footer-brand h4 {
+                font-size: 20px;
+            }
+
+            .footer-deskripsi,
+            .footer-merapi ul li {
+                font-size: 14px;
+            }
+
+            .footer-merapi h5 {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+    <img src="../Gambar/Merapi Ekspres Logo.png" alt="Logo Paket">Merapi Ekspedisi
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="Beranda.html">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="DataMaster.html">Data Master</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="DataTransaksi.html">Data Transaksi</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="Laporan.html">Laporan</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Lainnya
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Formulir.html">Formulir Pengiriman</a></li>
+            <li><a class="dropdown-item" href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+            <li><a class="dropdown-item" href="UlasanPelanggan.html">Ulasan Pelanggan</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+    <div class="container-fluid p-5">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <p class="text-primary fw-bold">
+                    Solusi Pengiriman Terpercaya
+                </p>
+
+                <h1 class="judul-hero">
+                    Kirim Paket Lebih Cepat,
+                    <span>Aman, dan Pasti</span>
+                </h1>
+
+                <p class="deskripsi-hero">
+                    Merapi Ekspedisi hadir sebagai mitra pengiriman
+                    yang mengutamakan kecepatan, keamanan,
+                    dan ketepatan waktu.
+                </p>
+
+                <a href="Formulir.html" class="btn btn-warning btn-lg">
+                    Kirim Paket
+                </a>
+
+                <a href="InformasiPengiriman.html"
+                   class="btn btn-outline-primary btn-lg ms-2">
+                    Lacak Paket
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="../Gambar/Merapi Ekspres.png"
+                    class="img-fluid gambar-hero"
+                    alt="Truk Merapi Ekspedisi">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="container py-4 text-center">
+  <h3>Cek Resi</h3>
+  <input id="inputResi" class="form-control mb-2" placeholder="Contoh: MRP001">
+  <button id="tombolCekResi" class="btn btn-warning" type="button">Cek</button>
+  <p id="hasil" class="mt-2"></p>
+</section>
+
+<section class="statistik-section">
+    <div class="garis-emas"></div>
+    <div class="d-flex flex-row justify-content-center gap-3 flex-wrap mt-0 mb-4">
+    <div class="card statistik-card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Total Paket</h5>
+            <h2 class="card-text">120</h2>
+            <p class="card-text">Jumlah seluruh paket pengiriman.</p>
+        </div>
+    </div>
+
+    <div class="card statistik-card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Dalam Perjalanan</h5>
+            <h2 class="card-text">35</h2>
+            <p class="card-text">Paket sedang dalam proses pengiriman.</p>
+        </div>
+    </div>
+
+    <div class="card statistik-card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Terkirim</h5>
+            <h2 class="card-text">85</h2>
+            <p class="card-text">Paket berhasil sampai tujuan.</p>
+        </div>
+
+    </div>
+    </div>
+</section>
+
+<section class="layanan-section" id="layanan">
+
+    <h2>Layanan Pengiriman</h2>
+    <div class="garis-layanan"></div>
+
+    <p class="text-center text-secondary">
+        Berbagai pilihan layanan pengiriman untuk memenuhi kebutuhan Anda.</p>
+
+    <div class="d-flex flex-row justify-content-center gap-3 flex-wrap my-4">
+
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <img src="../Gambar/Reguler.jpg" alt="Reguler">
+                <h5 class="card-title">Reguler</h5>
+                <p class="card-text">
+                    Pengiriman dengan harga ekonomis.
+                </p>
+            </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <img src="../Gambar/ekspres.jpg" alt="Express">
+                <h5 class="card-title">Express</h5>
+                <p class="card-text">
+                    Pengiriman dengan waktu lebih cepat.
+                </p>
+            </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <img src="../Gambar/cargo.jpg" alt="Cargo">
+                <h5 class="card-title">Cargo</h5>
+                <p class="card-text">
+                    Pengiriman barang berukuran besar.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+    <section class="keunggulan-section" id="keunggulan">
+    <div class="container">
+        <div class="judul-keunggulan">
+            <h2>Mengapa Memilih Merapi Ekspedisi?</h2>
+            <p>
+                Kami berkomitmen memberikan layanan pengiriman yang cepat,
+                aman, dan terpercaya untuk setiap pelanggan.
+            </p>
+        </div>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+
+        <div class="col">
+            <div class="card h-100">
+                <img src="../Gambar/pengiriman cepat.png" class="card-img-top" alt="Pengiriman Cepat">
+                <div class="card-body">
+                    <h5 class="card-title">Pengiriman Cepat</h5>
+                    <p class="card-text">Proses pengiriman cepat dan tepat waktu.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100">
+                <img src="../Gambar/paket aman.jpg" class="card-img-top" alt="Paket Aman">
+                <div class="card-body">
+                    <h5 class="card-title">Paket Aman</h5>
+                    <p class="card-text">Paket ditangani dengan baik selama pengiriman.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100">
+                <img src="../Gambar/mudah di lacak.jpg" class="card-img-top" alt="Mudah Dilacak">
+                <div class="card-body">
+                    <h5 class="card-title">Mudah Dilacak</h5>
+                    <p class="card-text">Informasi status pengiriman mudah diketahui.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100">
+                <img src="../Gambar/layanan responsif.jpg" class="card-img-top" alt="Layanan Responsif">
+                <div class="card-body">
+                    <h5 class="card-title">Layanan Responsif</h5>
+                    <p class="card-text">Siap membantu kebutuhan dan informasi pelanggan.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<footer class="footer-merapi">
+
+    <div class="container-fluid">
+
+        <div class="footer-brand">
+            <img src="../Gambar/Merapi Ekspres Logo.png"
+                 alt="Logo Merapi Ekspedisi">
+            <h4>Merapi Ekspedisi</h4>
+        </div>
+
+        <p class="footer-deskripsi">
+            Solusi pengiriman paket yang mudah, cepat,
+            dan terpercaya untuk memenuhi kebutuhan pengiriman Anda.
+        </p>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <h5>Menu</h5>
+                <ul>
+                    <li><a href="Beranda.html">Beranda</a></li>
+                    <li><a href="DataMaster.html">Data Master</a></li>
+                    <li><a href="DataTransaksi.html">Data Transaksi</a></li>
+                    <li><a href="Laporan.html">Laporan</a></li>
+                    <li><a href="Formulir.html">Formulir Pengiriman</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Informasi</h5>
+                <ul>
+                    <li><a href="#layanan">Layanan Pengiriman</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+                    <li><a href="Formulir.html">Cara Kirim Paket</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Kontak Kami</h5>
+                <ul>
+                    <li>WhatsApp: 0812345678</li>
+                    <li>Email: email@merapiekspedisi.com</li>
+                    <li>Alamat: Jl. Pemuda No. 125, Semarang, Jawa Tengah 50132</li>
+                    <li>Jam Operasional: Senin - Sabtu</li>
+                    <li>Jam: 08.00 - 17.00 WIB</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-copyright">
+           © 2026 Merapi Ekspedisi. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+    <script>
+        const dataResi = [
+            { resi: "MP2348", penerima: "Andi Pratama", status: "Terkirim" },
+            { resi: "MP0117", penerima: "Siti Lestari", status: "Dalam Proses" },
+            { resi: "MP12345", penerima: "Laila Azzahra", status: "Pending" }
+        ];
+
+        const inputResi = document.getElementById("inputResi");
+        const hasilResi = document.getElementById("hasil");
+        const tombolCek = document.getElementById("tombolCekResi");
+
+        function cekResi() {
+            const nomorResi = inputResi.value.trim().toUpperCase();
+
+            if (!nomorResi) {
+                hasilResi.textContent = "Masukkan nomor resi terlebih dahulu.";
+                return;
+            }
+
+            const paket = dataResi.find(item => item.resi === nomorResi);
+            hasilResi.textContent = paket
+                ? `${paket.resi} - ${paket.penerima}: ${paket.status}`
+                : "Resi tidak ditemukan.";
+        }
+
+        tombolCek.addEventListener("click", cekResi);
+        inputResi.addEventListener("keydown", event => {
+            if (event.key === "Enter") cekResi();
+        });
+    </script>
+    <script src="../bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

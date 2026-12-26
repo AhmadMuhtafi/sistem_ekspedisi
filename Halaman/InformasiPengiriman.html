@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Pengiriman</title>
+    
+    <link rel="stylesheet" href="../bootstrap-5.3.9-dist/css/bootstrap.min.css">
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f7fb;
+        margin: 0;
+        }
+
+        .navbar {
+            background-color: #2870bd;
+        }
+
+        .navbar .navbar-brand,
+        .navbar .nav-link {
+            color: white;
+        }
+
+        .navbar .nav-link.active {
+        color: #E5A500;
+        font-weight: bold;
+        }
+    
+        .navbar .nav-link:hover {
+            color: #FFD700;
+        }
+
+        .navbar-nav {
+        margin-left: auto;
+        }
+
+        .navbar-brand {
+        display: flex;
+        align-items: center;
+        font-size: 25px;
+        font-weight: bold;
+        color: white;
+        }
+
+        .navbar-brand img {
+        width: 140px;
+        height: 65px;
+        object-fit: contain;
+        margin-right: 15px;
+        }
+
+        .navbar .dropdown-menu {
+            right: 0;
+            left: auto;
+            min-width: 200px;
+        }
+
+        .hero-informasi {
+            background-color: #d2e3f7;
+            padding: 25px 0;
+        }
+
+        .judul-halaman {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .judul-halaman i {
+            font-size: 48px;
+            color: #174b80;
+        }
+
+        .judul-halaman h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #10243A;
+            margin-bottom: 3px;
+        }
+
+        .judul-halaman p {
+            font-size: 16px;
+            color: #526174;
+            margin-bottom: 0;
+        }
+
+        .card-lacak {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 20px;
+        }
+
+        .judul-lacak {
+            background-color: #b9d9fa;
+            color: #10243A;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 10px 25px;
+        }
+
+        .judul-lacak i {
+            margin-right: 8px;
+        }
+
+        .card-lacak .card-body {
+            padding: 18px 30px;
+        }
+
+        .card-lacak .form-label {
+            font-weight: bold;
+            color: #10243A;
+        }
+
+        .tombol-lacak {
+            background-color: #2870BD;
+            border: none;
+            border-radius: 9px;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        .card-informasi {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .judul-card {
+            background-color: #b9d9fa;
+            color: #10243A;
+            font-size: 19px;
+            font-weight: bold;
+            padding: 12px 20px;
+        }
+
+        .judul-card i {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .tabel-informasi th,
+        .tabel-informasi td {
+            padding: 12px 10px;
+            vertical-align: middle;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .tabel-informasi th {
+            background-color: #e5f0fc;
+            color: #10243A;
+            width: 43%;
+        }
+
+        .tabel-informasi td {
+            color: #26374a;
+        }
+
+        .tabel-informasi th i {
+            margin-right: 7px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 15px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 13px;
+            top: 28px;
+            bottom: -2px;
+            width: 3px;
+            background-color: #b9d0e9;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-icon {
+            width: 29px;
+            height: 29px;
+            min-width: 29px;
+            border-radius: 50%;
+            border: 3px solid #b9d0e9;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item.selesai .timeline-icon {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: white;
+        }
+
+        .timeline-item.aktif .timeline-icon {
+            background-color: #2870BD;
+            border-color: #2870BD;
+            color: white;
+        }
+
+        .timeline-item.selesai::before,
+        .timeline-item.aktif::before {
+            background-color: #2870BD;
+        }
+
+        .timeline-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .timeline-content h6 {
+            color: #10243A;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .timeline-content p {
+            color: #526174;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .waktu {
+            background-color: #e5f0fc;
+            color: #174b80;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .footer-merapi {
+            background-color: #2870bd;
+            color: white;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 25px 30px 15px;
+            border-radius: 0px;
+            box-sizing: border-box;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background-color: white;
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .footer-brand h4 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-deskripsi {
+            color: #D5DFEA;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-merapi hr {
+        border: 0;
+        border-top: 1px solid rgba(236, 181, 93, 0.889);
+        opacity: 1;
+        margin: 25px 0;
+        }
+
+        .footer-merapi .row {
+            max-width: 1200px;
+        }
+
+        .footer-merapi h5 {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer-merapi ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-merapi ul li {
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: #D5DFEA;
+        }
+
+        .footer-merapi a {
+            color: #D5DFEA;
+            text-decoration: none;
+        }
+
+        .footer-merapi a:hover {
+            color: #E5A500;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: #D5DFEA;
+            font-size: 14px;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar .navbar-collapse {
+                padding: 10px 0;
+            }
+
+            .navbar-nav {
+                margin-left: 0;
+            }
+
+            .navbar .dropdown-menu {
+                position: static;
+                width: 100%;
+            }
+
+            .hero-informasi .container-fluid {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+
+            .judul-halaman h1 {
+                font-size: 28px;
+            }
+
+            .card-lacak .card-body {
+                padding: 18px 20px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .navbar .container-fluid {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .navbar-brand img {
+                width: 90px;
+                height: 48px;
+                margin-right: 8px;
+            }
+
+            .hero-informasi {
+                padding: 20px 0;
+            }
+
+            .hero-informasi .container-fluid,
+            .container-fluid.px-4 {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+
+            .judul-halaman {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .judul-halaman i {
+                font-size: 34px;
+                margin-top: 3px;
+            }
+
+            .judul-halaman h1 {
+                font-size: 23px;
+                line-height: 1.25;
+            }
+
+            .judul-halaman p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .card-lacak {
+                margin-top: 15px;
+            }
+
+            .judul-lacak {
+                font-size: 17px;
+                padding: 10px 15px;
+            }
+
+            .card-lacak .card-body {
+                padding: 14px;
+            }
+
+            .tombol-lacak {
+                width: 100%;
+            }
+
+            .judul-card {
+                font-size: 16px;
+                padding: 11px 14px;
+            }
+
+            .card-informasi .card-body {
+                padding: 12px !important;
+            }
+
+            .tabel-informasi th,
+            .tabel-informasi td {
+                padding: 9px 6px;
+                font-size: 12px;
+                overflow-wrap: anywhere;
+            }
+
+            .tabel-informasi th {
+                width: 42%;
+            }
+
+            .timeline {
+                padding-left: 2px;
+            }
+
+            .timeline-item {
+                gap: 10px;
+                padding-bottom: 17px;
+            }
+
+            .timeline-content {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+                min-width: 0;
+            }
+
+            .timeline-content h6 {
+                font-size: 13px;
+            }
+
+            .timeline-content p {
+                font-size: 12px;
+                line-height: 1.4;
+            }
+
+            .waktu {
+                white-space: normal;
+                font-size: 11px;
+                padding: 5px 8px;
+            }
+
+            .footer-merapi {
+                padding: 22px 16px 14px;
+            }
+
+            .footer-brand img {
+                width: 54px;
+                height: 54px;
+            }
+
+            .footer-brand h4 {
+                font-size: 20px;
+            }
+
+            .footer-deskripsi,
+            .footer-merapi ul li {
+                font-size: 14px;
+            }
+
+            .footer-merapi h5 {
+                font-size: 17px;
+            }
+
+            .footer-copyright {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+            <img src="../Gambar/Merapi Ekspres Logo.png" alt="Logo Paket">Merapi Ekspedisi
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="Beranda.html">Beranda</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="DataMaster.html">Data Master</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="DataTransaksi.html">Data Transaksi</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="Laporan.html">Laporan</a>
+                </li>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Lainnya
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="Formulir.html">Formulir Pengiriman</a></li>
+                    <li><a class="dropdown-item active" href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+                    <li><a class="dropdown-item" href="UlasanPelanggan.html">Ulasan Pelanggan</a></li>
+                </ul>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+
+<section class="hero-informasi">
+    <div class="container-fluid px-5">
+        <div class="judul-halaman">
+            <i class="bi bi-box-seam"></i>
+
+            <div>
+                <h1>Informasi Pengiriman</h1>
+                <p>
+                    Lacak status paket dan lihat informasi pengiriman
+                    secara lengkap.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid px-4">
+        <div class="card card-lacak">
+
+            <div class="judul-lacak">
+                <i class="bi bi-search"></i>
+                Lacak Paket
+            </div>
+
+            <div class="card-body">
+
+                <label for="nomorResi" class="form-label">
+                    Nomor Resi
+                </label>
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-9">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-upc-scan"></i>
+                            </span>
+
+                            <input type="text"
+                                class="form-control"
+                                id="nomorResi"
+                                placeholder="Masukkan nomor resi, contoh: MRP123456789">
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button type="button" class="btn btn-primary tombol-lacak w-100">
+                            <i class="bi bi-search"></i>
+                            Lacak Paket
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    
+<div class="container-fluid px-4 mt-4">
+    <div class="row g-3">
+
+        <div class="col-lg-5">
+            <div class="card card-informasi">
+
+                <div class="judul-card">
+                    <i class="bi bi-box-seam"></i>
+                    Informasi Paket
+                </div>
+
+                <div class="card-body p-3">
+
+                    <table class="table tabel-informasi mb-0">
+                        <tbody>
+                            <tr>
+                                <th><i class="bi bi-upc-scan"></i> Nomor Resi</th>
+                                <td>Mp0117</td>
+                            </tr>
+                            <tr>
+                                <th><i class="bi bi-person"></i> Pengirim</th>
+                                <td>Budi Santoso</td>
+                            </tr>
+                            <tr>
+                                <th><i class="bi bi-person"></i> Penerima</th>
+                                <td>Siti Lestari</td>
+                            </tr>
+                            <tr>
+                                <th><i class="bi bi-geo-alt"></i> Asal</th>
+                                <td>Kendal, Jawa Tengah</td>
+                            </tr>
+                            <tr>
+                                <th><i class="bi bi-geo-alt"></i> Tujuan</th>
+                                <td>Wonosobo, Jawa Tengah</td>
+                            </tr>
+                            <tr>
+                                <th><i class="bi bi-truck"></i> Layanan</th>
+                                <td>Reguler</td>
+                            </tr>
+                            <tr>
+                                <th><i class="bi bi-box"></i> Jenis Paket</th>
+                                <td>Pakaian</td>
+                            </tr>
+                            <tr>
+                                <th><i class="bi bi-speedometer2"></i> Berat Paket</th>
+                                <td>2,5 Kg</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card card-informasi">
+
+                <div class="judul-card">
+                    <i class="bi bi-truck"></i>
+                    Status Pengiriman
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="timeline">
+
+                        <div class="timeline-item selesai">
+                            <div class="timeline-icon">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div>
+                                    <h6>Paket telah diterima</h6>
+                                    <p>Paket berhasil diterima oleh penerima.</p>
+                                </div>
+                                <span class="waktu">19 Des 2026, 14:25</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item selesai">
+                            <div class="timeline-icon">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div>
+                                    <h6>Dalam proses pengiriman</h6>
+                                    <p>Paket sedang dikirim ke alamat tujuan.</p>
+                                </div>
+                                <span class="waktu">19 Des 2026, 09:10</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item aktif">
+                            <div class="timeline-icon">
+                                <i class="bi bi-truck"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <div>
+                                    <h6>Tiba di kota tujuan</h6>
+                                    <p>Paket telah tiba di gudang Pekalongan.</p>
+                                </div>
+                                <span class="waktu">18 Des 2026, 20:30</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon"></div>
+                            <div class="timeline-content">
+                                <div>
+                                    <h6>Diproses di gudang asal</h6>
+                                    <p>Paket sedang diproses di gudang Semarang.</p>
+                                </div>
+                                <span class="waktu">18 Des 2026, 15:40</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon"></div>
+                            <div class="timeline-content">
+                                <div>
+                                    <h6>Paket diterima di gudang</h6>
+                                    <p>Paket telah diterima dan menunggu proses pengiriman.</p>
+                                </div>
+                                <span class="waktu">18 Des 2026, 10:15</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<footer class="footer-merapi">
+
+    <div class="container-fluid">
+
+        <div class="footer-brand">
+            <img src="../Gambar/Merapi Ekspres Logo.png"
+                 alt="Logo Merapi Ekspedisi">
+            <h4>Merapi Ekspedisi</h4>
+        </div>
+
+        <p class="footer-deskripsi">
+            Solusi pengiriman paket yang mudah, cepat,
+            dan terpercaya untuk memenuhi kebutuhan pengiriman Anda.
+        </p>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <h5>Menu</h5>
+                <ul>
+                    <li><a href="Beranda.html">Beranda</a></li>
+                    <li><a href="DataMaster.html">Data Master</a></li>
+                    <li><a href="DataTransaksi.html">Data Transaksi</a></li>
+                    <li><a href="Laporan.html">Laporan</a></li>
+                    <li><a href="Formulir.html">Formulir Pengiriman</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Informasi</h5>
+                <ul>
+                    <li><a href="#layanan">Layanan Pengiriman</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+                    <li><a href="Formulir.html">Cara Kirim Paket</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Kontak Kami</h5>
+                <ul>
+                    <li>WhatsApp: 0812345678</li>
+                    <li>Email: email@merapiekspedisi.com</li>
+                    <li>Alamat: Jl. Pemuda No. 125, Semarang, Jawa Tengah 50132</li>
+                    <li>Jam Operasional: Senin - Sabtu</li>
+                    <li>Jam: 08.00 - 17.00 WIB</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-copyright">
+           © 2026 Merapi Ekspedisi. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+<script>
+    const inputResi = document.getElementById("nomorResi");
+    const tombolLacak = document.querySelector(".tombol-lacak");
+    const areaHasil = document.querySelector(".card-informasi").closest(".row");
+    const kolomInformasi = document.querySelectorAll(".tabel-informasi td");
+    const tahapanTimeline = document.querySelectorAll(".timeline-item");
+
+    // Data contoh untuk simulasi pelacakan.
+    const dataPengiriman = [
+        {
+            resi: "MP2348",
+            pengirim: "Heppy Fitri",
+            penerima: "Andi Pratama",
+            asal: "Semarang",
+            tujuan: "Solo",
+            layanan: "Express",
+            barang: "Dokumen",
+            berat: "1 Kg",
+            status: "Terkirim"
+        },
+        {
+            resi: "MP0117",
+            pengirim: "Budi Santoso",
+            penerima: "Siti Lestari",
+            asal: "Kendal",
+            tujuan: "Wonosobo",
+            layanan: "Reguler",
+            barang: "Pakaian",
+            berat: "2,5 Kg",
+            status: "Dalam Proses"
+        },
+        {
+            resi: "MP12345",
+            pengirim: "Citra Lestari",
+            penerima: "Laila Azzahra",
+            asal: "Demak",
+            tujuan: "Kudus",
+            layanan: "Cargo",
+            barang: "Elektronik",
+            berat: "10 Kg",
+            status: "Pending"
+        }
+    ];
+
+    // Hasil pelacakan disembunyikan sampai nomor resi dicari.
+    areaHasil.style.display = "none";
+    document.querySelectorAll(".waktu").forEach((elemen) => {
+        elemen.style.display = "none";
+    });
+
+    function tampilkanTimeline(status) {
+        const tahapAktif = {
+            "Terkirim": 0,
+            "Dalam Proses": 1,
+            "Pending": 4
+        }[status];
+
+        tahapanTimeline.forEach((tahap, indeks) => {
+            tahap.classList.remove("selesai", "aktif");
+
+            if (status === "Terkirim") {
+                tahap.classList.add("selesai");
+            } else if (indeks > tahapAktif) {
+                // Tahapan yang lebih lama sudah dilewati.
+                tahap.classList.add("selesai");
+            } else if (indeks === tahapAktif) {
+                tahap.classList.add("aktif");
+            }
+        });
+
+        const judulTahap = tahapanTimeline[0].querySelector("h6");
+        const deskripsiTahap = tahapanTimeline[0].querySelector("p");
+
+        if (status === "Terkirim") {
+            judulTahap.textContent = "Paket telah diterima";
+            deskripsiTahap.textContent = "Paket berhasil diterima oleh penerima.";
+        } else if (status === "Dalam Proses") {
+            judulTahap.textContent = "Paket sedang dalam pengiriman";
+            deskripsiTahap.textContent = "Paket sedang dikirim menuju alamat tujuan.";
+        } else {
+            judulTahap.textContent = "Paket menunggu proses pengiriman";
+            deskripsiTahap.textContent = "Paket masih menunggu proses dari gudang asal.";
+        }
+    }
+
+    function lacakPaket() {
+        const nomorResi = inputResi.value.trim().toUpperCase();
+
+        if (!nomorResi) {
+            alert("Masukkan nomor resi terlebih dahulu.");
+            inputResi.focus();
+            return;
+        }
+
+        const data = dataPengiriman.find((item) => item.resi === nomorResi);
+
+        if (!data) {
+            areaHasil.style.display = "none";
+            alert("Nomor resi tidak ditemukan. Periksa kembali nomor resi Anda.");
+            return;
+        }
+
+        const nilaiInformasi = [
+            data.resi,
+            data.pengirim,
+            data.penerima,
+            data.asal,
+            data.tujuan,
+            data.layanan,
+            data.barang,
+            data.berat
+        ];
+
+        nilaiInformasi.forEach((nilai, indeks) => {
+            kolomInformasi[indeks].textContent = nilai || "-";
+        });
+
+        tampilkanTimeline(data.status);
+        areaHasil.style.display = "";
+        areaHasil.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    tombolLacak.addEventListener("click", lacakPaket);
+
+    inputResi.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            lacakPaket();
+        }
+    });
+</script>
+<script src="../bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulasan Pelanggan</title>
+
+    <link rel="stylesheet" href="../bootstrap-5.3.9-dist/css/bootstrap.min.css">
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f7fb;
+        margin: 0;
+        }
+
+        .navbar {
+            background-color: #2870bd;
+        }
+
+        .navbar .navbar-brand,
+        .navbar .nav-link {
+            color: white;
+        }
+
+        .navbar .nav-link.active {
+        color: #E5A500;
+        font-weight: bold;
+        }
+    
+        .navbar .nav-link:hover {
+            color: #FFD700;
+        }
+
+        .navbar-nav {
+        margin-left: auto;
+        }
+
+        .navbar-brand {
+        display: flex;
+        align-items: center;
+        font-size: 25px;
+        font-weight: bold;
+        color: white;
+        }
+
+        .navbar-brand img {
+        width: 140px;
+        height: 65px;
+        object-fit: contain;
+        margin-right: 15px;
+        }
+
+        .navbar .dropdown-menu {
+            right: 0;
+            left: auto;
+            min-width: 200px;
+        }
+
+        .hero-ulasan {
+            background-color: #d2e3f7;
+            padding: 25px 0;
+        }
+
+        .judul-halaman {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border: 3px solid white;
+            border-radius: 15px;
+            padding: 15px 30px;
+        }
+
+        .judul-halaman i {
+            font-size: 48px;
+            color: #174b80;
+        }
+
+        .judul-halaman h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #10243A;
+            margin-bottom: 3px;
+        }
+
+        .judul-halaman p {
+            font-size: 16px;
+            color: #526174;
+            margin-bottom: 0;
+        }
+
+        .card-rating {
+            border: none;
+            border-radius: 15px;
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-rating .card-body {
+            padding: 20px 30px;
+        }
+
+        .bagian-rata-rata {
+            border-right: 1px solid #cbd5e1;
+        }
+
+        .bagian-rata-rata h5 {
+            color: #10243A;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .angka-rating {
+            font-size: 42px;
+            font-weight: bold;
+            color: #10243A;
+        }
+
+        .angka-rating span {
+            font-size: 20px;
+            font-weight: normal;
+        }
+
+        .bintang-rating {
+            color: #E5A500;
+            font-size: 25px;
+            letter-spacing: 2px;
+        }
+
+        .bagian-rata-rata p {
+            color: #526174;
+            margin: 3px 0 0;
+            font-size: 14px;
+        }
+
+        .daftar-rating {
+            padding-left: 35px;
+        }
+
+        .rating-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+
+        .jumlah-bintang {
+            width: 15px;
+            flex-shrink: 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .rating-item i {
+            color: #E5A500;
+            flex-shrink: 0;
+        }
+
+        .rating-item .progress {
+            flex: 1;
+            min-width: 0;
+            height: 12px;
+            background-color: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .rating-item .progress-bar {
+            height: 100%;
+            background-color: #2870BD;
+            border-radius: 20px;
+            transform-origin: left;
+            animation: progressMasuk 1.2s ease forwards;
+        }
+
+        .rating-item .persentase {
+            width: 40px;
+            flex-shrink: 0;
+            text-align: right;
+            color: #526174;
+            font-size: 13px;
+        }
+
+        @keyframes progressMasuk {
+            from {
+                width: 0;
+            }
+            to {
+                width: var(--rating-width);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .bagian-rata-rata {
+                border-right: none;
+                border-bottom: 1px solid #cbd5e1;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+            }
+
+            .daftar-rating {
+                padding-left: 0;
+            }
+        }
+
+    .card-ulasan {
+        border: none;
+        border-radius: 15px;
+        background-color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+
+    .card-ulasan .card-body {
+        padding: 15px 25px 20px;
+    }
+
+    .header-ulasan {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        background-color: #edf5fd;
+        margin: 15px 20px 0;
+        padding: 10px 15px;
+        border-radius: 10px;
+    }
+
+    .judul-daftar {
+        color: #10243A;
+        font-size: 21px;
+        font-weight: bold;
+    }
+
+    .judul-daftar i {
+        font-size: 24px;
+        margin-right: 8px;
+        color: #174b80;
+    }
+
+    .pencarian-ulasan {
+        max-width: 380px;
+    }
+
+    .pencarian-ulasan .input-group-text,
+    .pencarian-ulasan .form-control {
+        background-color: #FFFFFF;
+        border-color: #cbd5e1;
+    }
+
+    .pencarian-ulasan .input-group-text {
+        border-right: none;
+        border-radius: 8px 0 0 8px;
+    }
+
+    .pencarian-ulasan .form-control {
+        border-left: none;
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+    }
+
+    .tabel-ulasan {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .tabel-ulasan thead th {
+        background-color: #b9d9fa;
+        color: #10243A;
+        font-weight: bold;
+        padding: 12px 10px;
+        white-space: nowrap;
+    }
+
+    .tabel-ulasan thead th:first-child {
+        border-radius: 8px 0 0 8px;
+    }
+
+    .tabel-ulasan thead th:last-child {
+        border-radius: 0 8px 8px 0;
+    }
+
+    .tabel-ulasan tbody td {
+        padding: 12px 10px;
+        color: #26374a;
+        border-bottom: 1px solid #dee2e6;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .tabel-ulasan tbody tr:hover {
+        background-color: #f5f9ff;
+    }
+
+    .pelanggan {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        color: #10243A;
+    }
+
+    .ikon-pelanggan {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        background-color: #d2e3f7;
+        color: #2870BD;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+    }
+
+    .nomor-resi {
+        background-color: #e5f0fc;
+        color: #174b80;
+        padding: 6px 9px;
+        border-radius: 6px;
+        white-space: nowrap;
+        font-weight: 500;
+    }
+
+    .rating-bintang {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    .rating-bintang span {
+        color: #E5A500;
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .rating-bintang small {
+        color: #26374a;
+        font-size: 13px;
+    }
+
+    .bintang-kosong {
+        color: #cbd5e1 !important;
+    }
+
+    .tanggal-icon {
+        color: #174b80;
+        margin-right: 5px;
+        font-size: 16px;
+    }
+
+    .footer-tabel-ulasan {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-top: 15px;
+        color: #526174;
+        font-size: 14px;
+    }
+
+    .footer-tabel-ulasan .pagination {
+        gap: 5px;
+    }
+
+    .footer-tabel-ulasan .page-link {
+        color: #174b80;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        padding: 8px 13px;
+    }
+
+    .footer-tabel-ulasan .page-item.active .page-link {
+        background-color: #2870BD;
+        border-color: #2870BD;
+        color: white;
+    }
+
+    .footer-tabel-ulasan .page-item.disabled .page-link {
+        color: #94a3b8;
+    }
+
+    @media (max-width: 768px) {
+        .header-ulasan {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .pencarian-ulasan {
+            max-width: 100%;
+        }
+
+        .footer-tabel-ulasan {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    .footer-merapi {
+            background-color: #2870bd;
+            color: white;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 25px 30px 15px;
+            border-radius: 0px;
+            box-sizing: border-box;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background-color: white;
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .footer-brand h4 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-deskripsi {
+            color: #D5DFEA;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-merapi hr {
+        border: 0;
+        border-top: 1px solid rgba(236, 181, 93, 0.889);
+        opacity: 1;
+        margin: 25px 0;
+        }
+
+        .footer-merapi .row {
+            max-width: 1200px;
+        }
+
+        .footer-merapi h5 {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer-merapi ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-merapi ul li {
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: #D5DFEA;
+        }
+
+        .footer-merapi a {
+            color: #D5DFEA;
+            text-decoration: none;
+        }
+
+        .footer-merapi a:hover {
+            color: #E5A500;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: #D5DFEA;
+            font-size: 14px;
+        }
+        
+    @media (max-width: 576px) {
+        .navbar .container-fluid {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .navbar-brand {
+            font-size: 18px;
+        }
+
+        .navbar-brand img {
+            width: 95px;
+            height: 48px;
+            margin-right: 8px;
+        }
+
+        .hero-ulasan {
+            padding: 16px 0;
+        }
+
+        .hero-ulasan > .container-fluid {
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+
+        .judul-halaman {
+            gap: 12px;
+            padding: 12px 15px;
+        }
+
+        .judul-halaman i {
+            font-size: 34px;
+        }
+
+        .judul-halaman h1 {
+            font-size: 23px;
+        }
+
+        .judul-halaman p {
+            font-size: 13px;
+        }
+
+        .card-rating .card-body {
+            padding: 18px 15px;
+        }
+
+        .angka-rating {
+            font-size: 36px;
+        }
+
+        .daftar-rating {
+            padding-left: 0;
+        }
+
+        .hero-ulasan > .container-fluid:not(:first-child) {
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+
+        .header-ulasan {
+            margin: 12px 12px 0;
+            padding: 12px;
+        }
+
+        .judul-daftar {
+            font-size: 18px;
+        }
+
+        .card-ulasan .card-body {
+            padding: 12px;
+        }
+
+        .tabel-ulasan {
+            min-width: 760px;
+        }
+
+        .footer-tabel-ulasan {
+            gap: 12px;
+        }
+
+        .footer-tabel-ulasan .pagination {
+            flex-wrap: wrap;
+        }
+
+        .footer-merapi {
+            padding: 22px 16px 14px;
+        }
+
+        .footer-brand h4 {
+            font-size: 20px;
+        }
+
+        .footer-deskripsi,
+        .footer-merapi ul li {
+            font-size: 14px;
+        }
+    }
+
+    .tabel-ulasan tbody tr[hidden] {
+        display: none !important;
+    }
+\n    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+            <img src="../Gambar/Merapi Ekspres Logo.png" alt="Logo Paket">Merapi Ekspedisi
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="Beranda.html">Beranda</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="DataMaster.html">Data Master</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="DataTransaksi.html">Data Transaksi</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="Laporan.html">Laporan</a>
+                </li>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Lainnya
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="Formulir.html">Formulir Pengiriman</a></li>
+                    <li><a class="dropdown-item" href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+                    <li><a class="dropdown-item active" href="UlasanPelanggan.html">Ulasan Pelanggan</a></li>
+                </ul>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+<section class="hero-ulasan">
+    <div class="container-fluid px-5">
+        <div class="judul-halaman">
+            <i class="bi bi-chat-dots-fill"></i>
+
+            <div>
+                <h1>Ulasan Pelanggan</h1>
+                <p>
+                    Daftar ulasan dan penilaian pelanggan terhadap
+                    layanan Merapi Ekspedisi.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <div class="card card-rating mt-3">
+            <div class="card-body">
+                <div class="row align-items-center">
+
+                    <div class="col-md-5 text-center bagian-rata-rata">
+                        <h5>Rata-rata Penilaian</h5>
+
+                        <div class="angka-rating">
+                            4,8 <span>/ 5</span>
+                        </div>
+
+                        <div class="bintang-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+
+                        <p>Berdasarkan 256 ulasan</p>
+                    </div>
+
+                    <div class="col-md-7">
+                        <div class="daftar-rating">
+
+                            <div class="rating-item">
+                                <span class="jumlah-bintang">5</span>
+                                <i class="bi bi-star-fill"></i>
+                                <div class="progress">
+                                    <div class="progress-bar" style="--rating-width: 82%; width: 82%;"></div>
+                                </div>
+                                <span class="persentase">82%</span>
+                            </div>
+
+                            <div class="rating-item">
+                                <span class="jumlah-bintang">4</span>
+                                <i class="bi bi-star-fill"></i>
+                                <div class="progress">
+                                    <div class="progress-bar" style="--rating-width: 12%; width: 12%;"></div>
+                                </div>
+                                <span class="persentase">12%</span>
+                            </div>
+
+                            <div class="rating-item">
+                                <span class="jumlah-bintang">3</span>
+                                <i class="bi bi-star-fill"></i>
+                                <div class="progress">
+                                    <div class="progress-bar" style="--rating-width: 4%; width: 4%;"></div>
+                                </div>
+                                <span class="persentase">4%</span>
+                            </div>
+
+                            <div class="rating-item">
+                                <span class="jumlah-bintang">2</span>
+                                <i class="bi bi-star-fill"></i>
+                                <div class="progress">
+                                    <div class="progress-bar" style="--rating-width: 1%; width: 1%;"></div>
+                                </div>
+                                <span class="persentase">1%</span>
+                            </div>
+
+                            <div class="rating-item">
+                                <span class="jumlah-bintang">1</span>
+                                <i class="bi bi-star-fill"></i>
+                                <div class="progress">
+                                    <div class="progress-bar" style="--rating-width: 1%; width: 1%;"></div>
+                                </div>
+                                <span class="persentase">1%</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid px-4">
+        <div class="card card-ulasan mt-3">
+
+            <div class="header-ulasan">
+                <div class="judul-daftar">
+                    <i class="bi bi-card-list"></i>
+                    Daftar Ulasan Pelanggan
+                </div>
+
+                <div class="input-group pencarian-ulasan">
+                    <span class="input-group-text">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control"
+                        placeholder="Cari nama, nomor resi, atau ulasan...">
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table tabel-ulasan align-middle">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Pelanggan</th>
+                                <th>Nomor Resi</th>
+                                <th>Rating</th>
+                                <th>Ulasan</th>
+                                <th>Tanggal Ulasan</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <div class="pelanggan">
+                                        <div class="ikon-pelanggan">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <strong>Happy Fitri</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="nomor-resi">Mp2348</span>
+                                </td>
+                                <td>
+                                    <div class="rating-bintang">
+                                        <span>★★★★★</span>
+                                        <small>5,0</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    Pengiriman cepat dan paket sampai dengan aman.
+                                    Pelayanannya juga ramah!
+                                </td>
+                                <td>
+                                    <i class="bi bi-calendar3 tanggal-icon"></i>
+                                    19 Des 2026, 14:25
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>
+                                    <div class="pelanggan">
+                                        <div class="ikon-pelanggan">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <strong>Siti Nurhaliza</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="nomor-resi">Mp08645</span>
+                                </td>
+                                <td>
+                                    <div class="rating-bintang">
+                                        <span>★★★★<span class="bintang-kosong">★</span></span>
+                                        <small>4,0</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    Pelayanan bagus, hanya saja update statusnya
+                                    sedikit terlambat.
+                                </td>
+                                <td>
+                                    <i class="bi bi-calendar3 tanggal-icon"></i>
+                                    18 Des 2026, 09:10
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>
+                                    <div class="pelanggan">
+                                        <div class="ikon-pelanggan">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <strong>yayak Mahmud</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="nomor-resi">Mp74658</span>
+                                </td>
+                                <td>
+                                    <div class="rating-bintang">
+                                        <span>★★★★★</span>
+                                        <small>5,0</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    Paket sampai tepat waktu dan sesuai estimasi.
+                                    Terima kasih Merapi Ekspedisi!
+                                </td>
+                                <td>
+                                    <i class="bi bi-calendar3 tanggal-icon"></i>
+                                    16 Des 2026, 10:15
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="footer-tabel-ulasan">
+                    <span>Menampilkan 1 – 3 dari 115 ulasan</span>
+
+                    <nav aria-label="Navigasi halaman ulasan">
+                        <ul class="pagination mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#">
+                                    ‹ Sebelumnya
+                                </a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">
+                                    Selanjutnya ›
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-merapi">
+
+    <div class="container-fluid">
+
+        <div class="footer-brand">
+            <img src="../Gambar/Merapi Ekspres Logo.png"
+                 alt="Logo Merapi Ekspedisi">
+            <h4>Merapi Ekspedisi</h4>
+        </div>
+
+        <p class="footer-deskripsi">
+            Solusi pengiriman paket yang mudah, cepat,
+            dan terpercaya untuk memenuhi kebutuhan pengiriman Anda.
+        </p>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <h5>Menu</h5>
+                <ul>
+                    <li><a href="Beranda.html">Beranda</a></li>
+                    <li><a href="DataMaster.html">Data Master</a></li>
+                    <li><a href="DataTransaksi.html">Data Transaksi</a></li>
+                    <li><a href="Laporan.html">Laporan</a></li>
+                    <li><a href="Formulir.html">Formulir Pengiriman</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Informasi</h5>
+                <ul>
+                    <li><a href="#layanan">Layanan Pengiriman</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+                    <li><a href="Formulir.html">Cara Kirim Paket</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Kontak Kami</h5>
+                <ul>
+                    <li>WhatsApp: 0812345678</li>
+                    <li>Email: email@merapiekspedisi.com</li>
+                    <li>Alamat: Jl. Pemuda No. 125, Semarang, Jawa Tengah 50132</li>
+                    <li>Jam Operasional: Senin - Sabtu</li>
+                    <li>Jam: 08.00 - 17.00 WIB</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-copyright">
+           © 2026 Merapi Ekspedisi. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const inputCari = document.querySelector(".pencarian-ulasan input");
+    const barisUlasan = document.querySelectorAll(".tabel-ulasan tbody tr");
+
+    if (!inputCari) return;
+
+    function cariUlasan() {
+        const kataKunci = inputCari.value.trim().toLowerCase();
+
+        barisUlasan.forEach((baris) => {
+            const teksBaris = baris.textContent.toLowerCase();
+            baris.hidden = !teksBaris.includes(kataKunci);
+        });
+    }
+
+    inputCari.addEventListener("input", cariUlasan);
+});
+</script>
+<script src="../bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

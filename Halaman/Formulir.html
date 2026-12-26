@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir</title>
+
+    <link rel="stylesheet" href="../bootstrap-5.3.9-dist/css/bootstrap.min.css">
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f7fb;
+        margin: 0;
+        }
+
+        .navbar {
+            background-color: #2870bd;
+        }
+
+        .navbar .navbar-brand,
+        .navbar .nav-link {
+            color: white;
+        }
+
+        .navbar .nav-link.active {
+        color: #E5A500;
+        font-weight: bold;
+        }
+    
+        .navbar .nav-link:hover {
+            color: #FFD700;
+        }
+
+        .navbar-nav {
+        margin-left: auto;
+        }
+
+        .navbar-brand {
+        display: flex;
+        align-items: center;
+        font-size: 25px;
+        font-weight: bold;
+        color: white;
+        }
+
+        .navbar-brand img {
+        width: 140px;
+        height: 65px;
+        object-fit: contain;
+        margin-right: 15px;
+        }
+
+        .navbar .dropdown-menu {
+            right: 0;
+            left: auto;
+            min-width: 200px;
+        }
+
+        .hero {
+            background-color: #d2e3f7;
+        }
+
+        .judul-section {
+            border-left: 6px solid #E5A500;
+            padding-left: 15px;
+            margin-bottom: 25px;
+            animation: judulMasuk 0.8s ease;
+        }
+
+        .judul-hero {
+            color: #10243A;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .deskripsi-hero {
+            color: #526174;
+            font-size: 17px;
+            animation: judulMasuk 1s ease;
+        }
+
+        @keyframes judulMasuk {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes judulMasuk {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .panel-formulir {
+            background-color: #FFFFFF;
+            border: none;
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            max-width: 1500px;
+            width: 95%;
+            margin: 0 auto;
+        }
+
+        .panel-formulir .card-body {
+            padding: 20px;
+        }
+
+        .panel-formulir .card-title {
+            color: #10243A;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .judul-formulir {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #10243A;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .judul-formulir i {
+            color: #E5A500;
+            font-size: 30px;
+        }
+
+        .judul-informasi {
+            background-color: #d2e3f7;
+            color: #174b80;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .judul-informasi i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .wajib {
+            color: red;
+            font-weight: bold;
+        }
+
+        .input-group-text {
+            background-color: #fff;
+            color: #526174;
+        }
+
+        .form-control {
+            font-size: 14px;
+        }
+
+        .panel-formulir {
+            margin-bottom: 30px;
+        }
+
+        .btn-warning {
+            background-color: #E5A500;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #2870BD;
+            border: none;
+        }
+
+        .btn {
+            padding: 9px 22px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+        .footer-merapi {
+            background-color: #2870bd;
+            color: white;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 25px 30px 15px;
+            border-radius: 0px;
+            box-sizing: border-box;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background-color: white;
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .footer-brand h4 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-deskripsi {
+            color: #D5DFEA;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-merapi hr {
+        border: 0;
+        border-top: 1px solid rgba(236, 181, 93, 0.889);
+        opacity: 1;
+        margin: 25px 0;
+        }
+
+        .footer-merapi .row {
+            max-width: 1200px;
+        }
+
+        .footer-merapi h5 {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer-merapi ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-merapi ul li {
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: #D5DFEA;
+        }
+
+        .footer-merapi a {
+            color: #D5DFEA;
+            text-decoration: none;
+        }
+
+        .footer-merapi a:hover {
+            color: #E5A500;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: #D5DFEA;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 991.98px) {
+            .navbar .navbar-collapse { padding: 10px 0; }
+            .navbar-nav { margin-left: 0; }
+            .navbar .dropdown-menu { position: static; width: 100%; }
+            .hero .container-fluid { padding: 2rem 1.25rem !important; }
+            .judul-hero { font-size: clamp(2rem, 6vw, 2.5rem); }
+            .panel-formulir { width: calc(100% - 32px); }
+        }
+
+        @media (max-width: 575.98px) {
+            .navbar .container-fluid {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+            .navbar-brand { font-size: 18px; }
+            .navbar-brand img {
+                width: 90px;
+                height: 48px;
+                margin-right: 8px;
+            }
+            .hero .container-fluid { padding: 1.5rem 1rem !important; }
+            .judul-section {
+                padding-left: 11px;
+                margin-bottom: 16px;
+            }
+            .judul-hero {
+                font-size: 29px;
+                line-height: 1.2;
+            }
+            .deskripsi-hero {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            .panel-formulir {
+                width: calc(100% - 24px);
+                padding: 4px;
+                border-radius: 12px;
+                margin-bottom: 20px;
+            }
+            .panel-formulir .card-body { padding: 12px 8px; }
+            .panel-formulir .card-title,
+            .judul-formulir {
+                font-size: 19px;
+                line-height: 1.35;
+            }
+            .judul-formulir { gap: 8px; }
+            .judul-formulir i { font-size: 24px; }
+            .judul-informasi {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+            .panel-formulir .form-label { font-size: 14px; }
+            .panel-formulir .form-control,
+            .panel-formulir .form-select,
+            .panel-formulir .input-group-text {
+                font-size: 13px;
+            }
+            .panel-formulir .input-group-text { padding: 8px 10px; }
+            .panel-formulir .btn {
+                width: 100%;
+                margin: 0 !important;
+            }
+            .footer-merapi { padding: 22px 16px 14px; }
+            .footer-brand img { width: 54px; height: 54px; }
+            .footer-brand h4 { font-size: 20px; }
+            .footer-deskripsi,
+            .footer-merapi ul li { font-size: 14px; }
+            .footer-merapi h5 { font-size: 17px; }
+            .footer-copyright { font-size: 12px; }
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+            <img src="../Gambar/Merapi Ekspres Logo.png" alt="Logo Paket">Merapi Ekspedisi
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="Beranda.html">Beranda</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="DataMaster.html">Data Master</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="DataTransaksi.html">Data Transaksi</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="Laporan.html">Laporan</a>
+                </li>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Lainnya
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item active" href="Formulir.html">Formulir Pengiriman</a></li>
+                    <li><a class="dropdown-item" href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+                    <li><a class="dropdown-item" href="UlasanPelanggan.html">Ulasan Pelanggan</a></li>
+                </ul>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+<section class="master-section">
+
+    <section class="hero">
+        <div class="container-fluid p-5">
+            <div class="row align-items-center">
+
+                <div class="col-lg-12">
+                    <div class="judul-section">
+                        <h1 class="judul-hero">Formulir Pengiriman</h1>
+
+                        <p class="deskripsi-hero">
+                            Isi formulir berikut untuk melakukan pengiriman paket
+                            melalui layanan Merapi Ekspedisi.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <form id="formPengiriman" class="card panel-formulir" novalidate>
+            <div class="card-body">
+
+                <h2 class="card-title judul-formulir">
+                    <i class="bi bi-clipboard-check"></i>
+                    Data Pengiriman Paket
+                </h2>
+
+                <div class="judul-informasi">
+                    <i class="bi bi-person-fill"></i>
+                    Informasi Pengirim
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="namaPengirim" class="form-label">
+                            Nama Pengirim <span class="wajib">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+
+                            <input type="text"
+                                class="form-control"
+                                id="namaPengirim"
+                                placeholder="Masukkan nama pengirim">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="teleponPengirim" class="form-label">
+                            Nomor Telepon <span class="wajib">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-telephone-fill"></i>
+                            </span>
+
+                            <input type="tel"
+                                class="form-control"
+                                id="teleponPengirim"
+                                placeholder="Masukkan nomor telepon">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="alamatPengirim" class="form-label">
+                            Alamat Pengirim <span class="wajib">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-geo-alt"></i>
+                            </span>
+
+                            <textarea class="form-control"
+                                    id="alamatPengirim"
+                                    rows="1"
+                                    placeholder="Masukkan alamat lengkap pengirim"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="judul-informasi mt-4">
+                    <i class="bi bi-people-fill"></i>
+                    Informasi Penerima
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label for="namaPenerima" class="form-label">
+                            Nama Penerima <span class="wajib">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input type="text" class="form-control"
+                                id="namaPenerima"
+                                placeholder="Masukkan nama penerima">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="teleponPenerima" class="form-label">
+                            Nomor Telepon Penerima <span class="wajib">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-telephone-fill"></i>
+                            </span>
+                            <input type="tel" class="form-control"
+                                id="teleponPenerima"
+                                placeholder="Masukkan nomor telepon penerima">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="provinsiTujuan" class="form-label">
+                            Provinsi Tujuan <span class="wajib">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-geo-alt"></i>
+                            </span>
+                            <select class="form-select" id="provinsiTujuan">
+                                <option value="" selected disabled>Pilih provinsi</option>
+                                <option>Jawa Tengah</option>
+                                <option>Jawa Barat</option>
+                                <option>Jawa Timur</option>
+                                <option>DKI Jakarta</option>
+                                <option>DI Yogyakarta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="kotaTujuan" class="form-label">
+                            Kota/Kabupaten Tujuan <span class="wajib">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-buildings"></i>
+                            </span>
+                            <input type="text" class="form-control"
+                                id="kotaTujuan"
+                                placeholder="Masukkan kota tujuan">
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label for="alamatPenerima" class="form-label">
+                            Alamat Lengkap Penerima <span class="wajib">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-geo-alt"></i>
+                            </span>
+                            <textarea class="form-control"
+                                id="alamatPenerima"
+                                rows="1"
+                                placeholder="Masukkan alamat lengkap penerima"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="judul-informasi mt-4">
+                    <i class="bi bi-box-seam"></i>
+                    Informasi Paket
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <label for="jenisBarang" class="form-label">
+                            Jenis Barang <span class="wajib">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-box"></i>
+                            </span>
+                            <input type="text" class="form-control"
+                                id="jenisBarang"
+                                placeholder="Contoh: Pakaian, Elektronik">
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="beratPaket" class="form-label">
+                            Berat Paket (Kg) <span class="wajib">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-speedometer2"></i>
+                            </span>
+                            <input type="number" class="form-control"
+                                id="beratPaket"
+                                placeholder="Masukkan berat paket"
+                                min="0.1" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="jenisLayanan" class="form-label">
+                            Jenis Layanan <span class="wajib">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-truck"></i>
+                            </span>
+                            <select class="form-select" id="jenisLayanan">
+                                <option value="" selected disabled>
+                                    Pilih layanan pengiriman
+                                </option>
+                                <option>Reguler</option>
+                                <option>Express</option>
+                                <option>Cargo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="tanggalPengiriman" class="form-label">
+                            Tanggal Pengiriman <span class="wajib">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-calendar3"></i>
+                            </span>
+                            <input type="date" class="form-control"
+                                id="tanggalPengiriman">
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="catatanPaket" class="form-label">
+                            Catatan Paket
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-card-text"></i>
+                            </span>
+                            <textarea class="form-control"
+                                id="catatanPaket"
+                                rows="2"
+                                placeholder="Tambahkan catatan jika diperlukan"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+
+                    <button class="btn btn-warning me-md-2" type="reset">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Reset
+                    </button>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="bi bi-send-fill"></i>
+                        Kirim Paket
+                    </button>
+
+                </div>
+            </div>
+        </form>
+    </section>
+
+</section>
+
+<footer class="footer-merapi">
+
+    <div class="container-fluid">
+
+        <div class="footer-brand">
+            <img src="../Gambar/Merapi Ekspres Logo.png"
+                 alt="Logo Merapi Ekspedisi">
+            <h4>Merapi Ekspedisi</h4>
+        </div>
+
+        <p class="footer-deskripsi">
+            Solusi pengiriman paket yang mudah, cepat,
+            dan terpercaya untuk memenuhi kebutuhan pengiriman Anda.
+        </p>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <h5>Menu</h5>
+                <ul>
+                    <li><a href="Beranda.html">Beranda</a></li>
+                    <li><a href="DataMaster.html">Data Master</a></li>
+                    <li><a href="DataTransaksi.html">Data Transaksi</a></li>
+                    <li><a href="Laporan.html">Laporan</a></li>
+                    <li><a href="Formulir.html">Formulir Pengiriman</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Informasi</h5>
+                <ul>
+                    <li><a href="#layanan">Layanan Pengiriman</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="InformasiPengiriman.html">Informasi Pengiriman</a></li>
+                    <li><a href="Formulir.html">Cara Kirim Paket</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Kontak Kami</h5>
+                <ul>
+                    <li>WhatsApp: 0812345678</li>
+                    <li>Email: email@merapiekspedisi.com</li>
+                    <li>Alamat: Jl. Pemuda No. 125, Semarang, Jawa Tengah 50132</li>
+                    <li>Jam Operasional: Senin - Sabtu</li>
+                    <li>Jam: 08.00 - 17.00 WIB</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-copyright">
+           © 2026 Merapi Ekspedisi. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+    <script>
+        const formPengiriman = document.getElementById("formPengiriman");
+        const fieldWajib = formPengiriman.querySelectorAll(
+            "input:not([type='reset']):not([type='submit']), select, textarea:not(#catatanPaket)"
+        );
+
+        function validasiField(field) {
+            const kosong = field.value.trim() === "";
+            const beratTidakValid = field.id === "beratPaket" &&
+                (!Number.isFinite(Number(field.value)) || Number(field.value) <= 0);
+
+            field.classList.toggle("is-invalid", kosong || beratTidakValid);
+            return !kosong && !beratTidakValid;
+        }
+
+        fieldWajib.forEach((field) => {
+            field.addEventListener("input", () => validasiField(field));
+            field.addEventListener("change", () => validasiField(field));
+        });
+
+        formPengiriman.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            let formValid = true;
+            fieldWajib.forEach((field) => {
+                if (!validasiField(field)) formValid = false;
+            });
+
+            if (!formValid) {
+                alert("Lengkapi semua kolom wajib dengan benar.");
+                return;
+            }
+
+            alert("Data berhasil dikirim.");
+            formPengiriman.reset();
+            formPengiriman.querySelectorAll(".is-invalid").forEach((field) => {
+                field.classList.remove("is-invalid");
+            });
+        });
+
+        formPengiriman.addEventListener("reset", () => {
+            formPengiriman.querySelectorAll(".is-invalid").forEach((field) => {
+                field.classList.remove("is-invalid");
+            });
+        });
+    </script>
+    <script src="../bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
